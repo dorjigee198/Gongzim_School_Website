@@ -1,0 +1,69 @@
+{% extends 'base/base.html' %} {% load static %} {% block title %}Gallery —
+Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gallery.css' %}" />
+{% endblock %} {% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>Photo Gallery</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active">Gallery</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs mb-5">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Sports</button>
+      <button class="filter-btn">Cultural</button>
+      <button class="filter-btn">Academic</button>
+      <button class="filter-btn">National</button>
+      <button class="filter-btn">Clubs</button>
+    </div>
+
+    <!-- Albums Grid -->
+    <div class="row g-4">
+      {% for album in albums %}
+      <div class="col-md-4 col-lg-3">
+        <div class="album-card">
+          <div class="album-cover {{ album.cover_color }}">
+            <div class="album-overlay">
+              <i class="bi bi-images"></i>
+              <span>{{ album.photos }} Photos</span>
+            </div>
+            <div class="album-category">{{ album.category|title }}</div>
+          </div>
+          <div class="album-body">
+            <h5>{{ album.title }}</h5>
+            <div class="album-meta">
+              <span><i class="bi bi-calendar3 me-1"></i>{{ album.date }}</span>
+              <span
+                ><i class="bi bi-image me-1"></i>{{ album.photos }} photos</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block extra_js %}
+<script>
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      document
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.remove("active"));
+      this.classList.add("active");
+    });
+  });
+</script>
+{% endblock %}

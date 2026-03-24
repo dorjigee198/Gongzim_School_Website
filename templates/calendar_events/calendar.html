@@ -1,0 +1,137 @@
+﻿{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}School Calendar  Gongzin Ugyen Dorji Central School{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/calendar.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <h1>School Calendar</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 mt-2">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active">Calendar</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-8">
+                <div class="title-line"></div>
+                <h2 class="section-title">Academic Calendar 2025</h2>
+                <p class="section-subtitle mb-4">Important dates, holidays and events for the academic year</p>
+
+                <div class="filter-tabs mb-4">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Academic</button>
+                    <button class="filter-btn">Exams</button>
+                    <button class="filter-btn">Holidays</button>
+                    <button class="filter-btn">National</button>
+                    <button class="filter-btn">Cultural</button>
+                </div>
+
+                <div class="events-list">
+                    {% for event in events %}
+                    <div class="event-item {{ event.category }}">
+                        <div class="event-icon-wrap {{ event.category }}">
+                            <i class="bi {{ event.icon }}"></i>
+                        </div>
+                        <div class="event-content">
+                            <h5>{{ event.title }}</h5>
+                            <div class="event-date">
+                                <i class="bi bi-calendar3 me-1"></i>{{ event.date }}
+                            </div>
+                        </div>
+                        <span class="event-badge {{ event.category }}">
+                            {{ event.category|title }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="title-line"></div>
+                <h2 class="section-title">Legend</h2>
+                <p class="section-subtitle mb-4">Event categories</p>
+
+                <div class="legend-list">
+                    <div class="legend-item">
+                        <div class="legend-dot academic"></div>
+                        <span>Academic Events</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot exam"></div>
+                        <span>Examinations</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot holiday"></div>
+                        <span>Holidays</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot national"></div>
+                        <span>National Events</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot cultural"></div>
+                        <span>Cultural Events</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot sports"></div>
+                        <span>Sports Events</span>
+                    </div>
+                </div>
+
+                <div class="calendar-note mt-4">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    Calendar is updated by the school admin. Dates may be subject to change.
+                </div>
+
+                <div class="bhutan-holidays mt-4">
+                    <div class="title-line"></div>
+                    <h5 class="mb-3">Bhutan Public Holidays</h5>
+                    <div class="holiday-item">
+                        <span class="holiday-date">Feb 21</span>
+                        <span class="holiday-name">Birthday of His Majesty</span>
+                    </div>
+                    <div class="holiday-item">
+                        <span class="holiday-date">Nov 1</span>
+                        <span class="holiday-name">Coronation Day</span>
+                    </div>
+                    <div class="holiday-item">
+                        <span class="holiday-date">Dec 17</span>
+                        <span class="holiday-name">National Day</span>
+                    </div>
+                    <div class="holiday-item">
+                        <span class="holiday-date">Dec 31</span>
+                        <span class="holiday-name">New Year Eve</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,197 @@
+/* ── Page Header ── */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    padding: 50px 0 40px;
+}
+.page-header h1 { font-size: 2.2rem; font-weight: 700; color: white; }
+.page-header .breadcrumb-item,
+.page-header .breadcrumb-item a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 14px;
+}
+.page-header .breadcrumb-item.active { color: white; }
+
+/* ── Section ── */
+.section-pad { padding: 80px 0; }
+.title-line {
+    width: 60px; height: 4px;
+    background: var(--primary);
+    border-radius: 2px; margin-bottom: 12px;
+}
+.section-title {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 700; color: var(--text-dark); margin-bottom: 8px;
+}
+.section-subtitle { color: var(--text-muted); font-size: 15px; }
+
+/* ── Filter Tabs ── */
+.filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.filter-btn {
+    padding: 8px 22px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border-color);
+    background: white;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ── Events List ── */
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 4px solid transparent;
+}
+.event-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+.event-item.academic  { border-left-color: #378ADD; }
+.event-item.exam      { border-left-color: #E24B4A; }
+.event-item.holiday   { border-left-color: #22C55E; }
+.event-item.national  { border-left-color: var(--primary); }
+.event-item.cultural  { border-left-color: #7F77DD; }
+.event-item.sports    { border-left-color: #1D9E75; }
+
+/* ── Event Icon ── */
+.event-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+.event-icon-wrap.academic  { background: #E6F1FB; color: #185FA5; }
+.event-icon-wrap.exam      { background: #FCEBEB; color: #A32D2D; }
+.event-icon-wrap.holiday   { background: #DCFCE7; color: #16A34A; }
+.event-icon-wrap.national  { background: #FFF0E6; color: var(--primary); }
+.event-icon-wrap.cultural  { background: #EEEDFE; color: #534AB7; }
+.event-icon-wrap.sports    { background: #E1F5EE; color: #0F6E56; }
+
+.event-content { flex: 1; }
+.event-content h5 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+.event-date {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ── Event Badge ── */
+.event-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+.event-badge.academic  { background: #E6F1FB; color: #185FA5; }
+.event-badge.exam      { background: #FCEBEB; color: #A32D2D; }
+.event-badge.holiday   { background: #DCFCE7; color: #16A34A; }
+.event-badge.national  { background: #FFF0E6; color: var(--primary-dark); }
+.event-badge.cultural  { background: #EEEDFE; color: #534AB7; }
+.event-badge.sports    { background: #E1F5EE; color: #0F6E56; }
+
+/* ── Legend ── */
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.legend-dot.academic  { background: #378ADD; }
+.legend-dot.exam      { background: #E24B4A; }
+.legend-dot.holiday   { background: #22C55E; }
+.legend-dot.national  { background: var(--primary); }
+.legend-dot.cultural  { background: #7F77DD; }
+.legend-dot.sports    { background: #1D9E75; }
+
+/* ── Calendar Note ── */
+.calendar-note {
+    background: #FFF0E6;
+    border: 1px solid #FAC775;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #633806;
+    line-height: 1.6;
+}
+
+/* ── Bhutan Holidays ── */
+.bhutan-holidays {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+.bhutan-holidays h5 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.holiday-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F5EDE3;
+    font-size: 14px;
+}
+.holiday-item:last-child { border-bottom: none; }
+.holiday-date {
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+.holiday-name { color: var(--text-dark); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .section-pad { padding: 50px 0; }
+    .event-item { flex-wrap: wrap; }
+    .event-badge { display: none; }
+}

@@ -1,0 +1,62 @@
+{% extends 'base/base.html' %} {% load static %} {% block title %}Classes —
+Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/classes.css' %}" />
+{% endblock %} {% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>Our Classes</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active">Classes</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="title-line mx-auto"></div>
+      <h2 class="section-title">Classes 9 to 12</h2>
+      <p class="section-subtitle">
+        Click a class to view sections, activities, toppers and notices
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for class in classes %}
+      <div class="col-md-6">
+        <a href="{{ class.url }}" class="class-card">
+          <div class="class-card-left">
+            <div class="class-big-num">{{ class.num }}</div>
+            <div class="class-type-badge">{{ class.type|title }}</div>
+          </div>
+          <div class="class-card-right">
+            <h3>Class {{ class.num }}</h3>
+            <p>{{ class.desc }}</p>
+            <div class="section-pills">
+              {% for section in class.sections %}
+              <span class="section-pill {{ section.pill }}">
+                <i class="bi {{ section.icon }} me-1"></i>{{ section.label }}
+              </span>
+              {% endfor %}
+            </div>
+            <div class="class-tags mt-3">
+              {% for subject in class.subjects %}
+              <span class="tag">{{ subject }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="class-arrow">
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

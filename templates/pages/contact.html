@@ -1,0 +1,198 @@
+{% extends 'base/base.html' %} {% load static %} {% block title %}Contact Us —
+Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}" />
+{% endblock %} {% block content %}
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Contact Info + Form -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Left: Contact Details -->
+      <div class="col-lg-5">
+        <div class="title-line"></div>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="body-text mt-3 mb-4">
+          We'd love to hear from you. Reach out for admissions, general
+          enquiries or any information about our school.
+        </p>
+
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">Gongzin, Bhutan</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">+975 02 345678</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">info@gongzin.edu.bt</div>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">
+              <i class="bi bi-clock-fill"></i>
+            </div>
+            <div>
+              <div class="contact-label">Office Hours</div>
+              <div class="contact-value">
+                Monday – Friday: 8:00 AM – 4:00 PM
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="social-links mt-4">
+          <a href="#" class="social-btn facebook">
+            <i class="bi bi-facebook"></i> Facebook
+          </a>
+          <a href="#" class="social-btn youtube">
+            <i class="bi bi-youtube"></i> YouTube
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="col-lg-7">
+        <div class="contact-form-card">
+          <h4 class="form-title">Send us a Message</h4>
+          <form method="post" action="">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Full Name <span class="text-danger">*</span></label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  name="name"
+                  placeholder="Your full name"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Email Address <span class="text-danger">*</span></label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  name="email"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  name="phone"
+                  placeholder="+975 XXXXXXXX"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label"
+                  >Subject <span class="text-danger">*</span></label
+                >
+                <select class="form-select" name="subject" required>
+                  <option value="" disabled selected>Select subject</option>
+                  <option>General Enquiry</option>
+                  <option>Admission</option>
+                  <option>Academic</option>
+                  <option>Tender</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label"
+                  >Message <span class="text-danger">*</span></label
+                >
+                <textarea
+                  class="form-control"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-send">
+                  <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+  <div class="container">
+    <div class="map-placeholder">
+      <i class="bi bi-geo-alt-fill"></i>
+      <p>Gongzin Ugyen Dorji Central School</p>
+      <span>Gongzin, Bhutan</span>
+    </div>
+  </div>
+</section>
+
+<!-- Admission CTA -->
+<section class="section-pad">
+  <div class="container">
+    <div class="admission-cta">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h3>Interested in Admission?</h3>
+          <p>
+            Join the Gongzin family. We welcome students who are eager to learn,
+            grow and contribute to Bhutan's future.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a
+            href="mailto:info@gongzin.edu.bt"
+            class="btn btn-light btn-lg admission-btn"
+          >
+            <i class="bi bi-envelope-fill me-2"></i>Enquire Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

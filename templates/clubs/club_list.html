@@ -1,0 +1,58 @@
+{% extends 'base/base.html' %} {% load static %} {% block title %}Clubs —
+Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/clubs.css' %}" />
+{% endblock %} {% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>School Clubs</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item active">Clubs</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="title-line mx-auto"></div>
+      <h2 class="section-title">Our Active Clubs</h2>
+      <p class="section-subtitle">
+        Join a club and discover your passion beyond the classroom
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for club in clubs %}
+      <div class="col-md-4">
+        <a href="/clubs/{{ club.slug }}/" class="club-card {{ club.color }}">
+          <div class="club-icon-wrap">
+            <i class="bi {{ club.icon }}"></i>
+          </div>
+          <div class="club-body">
+            <h4>{{ club.name }}</h4>
+            <p>{{ club.desc }}</p>
+            <div class="club-meta">
+              <span
+                ><i class="bi bi-people-fill me-1"></i>{{ club.members }}
+                Members</span
+              >
+              <span
+                ><i class="bi bi-person-fill me-1"></i>{{ club.teacher }}</span
+              >
+            </div>
+          </div>
+          <div class="club-arrow">
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends 'base/base.html' %} {% load static %} {% block title %}{{ club.name
+}} — Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/clubs.css' %}" />
+{% endblock %} {% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ club.name }}</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/clubs/">Clubs</a></li>
+        <li class="breadcrumb-item active">{{ club.name }}</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Left: Club Info -->
+      <div class="col-lg-4">
+        <div class="club-info-card {{ club.color }}">
+          <div class="club-info-icon">
+            <i class="bi {{ club.icon }}"></i>
+          </div>
+          <h3>{{ club.name }}</h3>
+          <p>{{ club.desc }}</p>
+          <div class="club-info-meta">
+            <div class="meta-item">
+              <i class="bi bi-people-fill"></i>
+              <div>
+                <div class="meta-label">Members</div>
+                <div class="meta-value">{{ club.members }} Students</div>
+              </div>
+            </div>
+            <div class="meta-item">
+              <i class="bi bi-person-fill"></i>
+              <div>
+                <div class="meta-label">Club Teacher</div>
+                <div class="meta-value">{{ club.teacher }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Activities -->
+      <div class="col-lg-8">
+        <div class="title-line"></div>
+        <h2 class="section-title">Club Activities</h2>
+        <p class="section-subtitle mb-4">
+          Recent activities posted by the club teacher
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="activity-card">
+              <div class="activity-img"></div>
+              <div class="activity-body">
+                <span class="activity-badge">Recent</span>
+                <h5>Inter-school Competition</h5>
+                <p>
+                  Our club participated and won second place in the inter-school
+                  competition.
+                </p>
+                <div class="activity-date">
+                  <i class="bi bi-calendar3 me-1"></i>January 15, 2025
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="activity-card">
+              <div class="activity-img"></div>
+              <div class="activity-body">
+                <span class="activity-badge">Event</span>
+                <h5>Annual Club Showcase</h5>
+                <p>
+                  Members showcased their talents and achievements at the annual
+                  showcase.
+                </p>
+                <div class="activity-date">
+                  <i class="bi bi-calendar3 me-1"></i>December 20, 2024
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="activity-card">
+              <div class="activity-img"></div>
+              <div class="activity-body">
+                <span class="activity-badge">Workshop</span>
+                <h5>Training Workshop</h5>
+                <p>
+                  A special workshop conducted by an expert to enhance club
+                  members' skills.
+                </p>
+                <div class="activity-date">
+                  <i class="bi bi-calendar3 me-1"></i>December 10, 2024
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="activity-card">
+              <div class="activity-img"></div>
+              <div class="activity-body">
+                <span class="activity-badge">Meeting</span>
+                <h5>Monthly Club Meeting</h5>
+                <p>
+                  Regular monthly meeting to plan upcoming activities and
+                  events.
+                </p>
+                <div class="activity-date">
+                  <i class="bi bi-calendar3 me-1"></i>November 30, 2024
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="posted-note mt-4">
+          <i class="bi bi-info-circle me-1"></i>
+          Activities are posted and managed by the club teacher.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
