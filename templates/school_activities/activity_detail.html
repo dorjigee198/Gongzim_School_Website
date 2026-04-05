@@ -1,0 +1,62 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ activity.title }} — Gongzin Ugyen Dorji Central School{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/activities.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ activity.title }}</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/activities/">Activities</a></li>
+        <li class="breadcrumb-item active">{{ activity.title }}</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+          <span class="activity-badge">{{ activity.get_category_display }}</span>
+          <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i>{{ activity.date }}</span>
+          <a href="/activities/" class="btn btn-outline-secondary btn-sm ms-auto">
+            <i class="bi bi-arrow-left me-1"></i>All Activities
+          </a>
+        </div>
+
+        {% if activity.image %}
+        <img src="{{ activity.image.url }}" alt="{{ activity.title }}" class="img-fluid rounded mb-4 w-100" style="max-height:450px; object-fit:cover;">
+        {% endif %}
+
+        <div class="activity-detail-body">
+          <h2 class="mb-3">{{ activity.title }}</h2>
+          <div class="body-text">
+            {{ activity.description|linebreaks }}
+          </div>
+        </div>
+
+        <hr class="my-5">
+
+        <div class="d-flex justify-content-between">
+          <a href="/activities/" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Back to Activities
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

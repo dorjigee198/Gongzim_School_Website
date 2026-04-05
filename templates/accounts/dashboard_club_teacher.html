@@ -1,0 +1,57 @@
+﻿{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}{{ dashboard_title }}  Gongzin{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+    <div class="mb-4">
+      <div class="title-line"></div>
+      <h1 class="section-title">{{ dashboard_title }}</h1>
+      <p class="section-subtitle">Welcome back, {{ user.get_full_name }}.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="dashboard-card">
+          <h4>Assigned Clubs</h4>
+          <p class="dashboard-number">{{ assigned_clubs }}</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="dashboard-card">
+          <h4>Active Clubs</h4>
+          <p class="dashboard-number">{{ active_clubs }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5">
+      <h3>Your Clubs</h3>
+      {% if assigned_clubs_list %}
+      <ul class="list-group mt-3">
+        {% for club in assigned_clubs_list %}
+        <li class="list-group-item">{{ club.name }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted mt-3">You have not been assigned to any clubs yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="mt-5">
+      <h3>Recent Club Updates</h3>
+      {% if club_updates %}
+      <ul class="list-group mt-3">
+        {% for update in club_updates %}
+        <li class="list-group-item">
+          <strong>{{ update.club.name }}</strong>: {{ update.title }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted mt-3">No recent club activities have been posted yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

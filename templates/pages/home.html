@@ -1,6 +1,9 @@
-{% extends 'base/base.html' %} {% load static %} {% block extra_css %}
+﻿{% extends 'base/base.html' %}
+{% load static %}
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/home.css' %}" />
-{% endblock %} {% block content %}
+{% endblock %}
+{% block content %}
 
 <!-- Hero Section -->
 <section class="hero">
@@ -9,18 +12,11 @@
     <div class="row align-items-center min-vh-80">
       <div class="col-lg-7">
         <span class="hero-badge">Welcome to Gongzin</span>
-        <h1 class="hero-title">Nurturing Excellence & National Identity</h1>
-        <p class="hero-subtitle">
-          Gongzin Ugyen Dorji Central School — shaping the future of Bhutan
-          through quality education, values and leadership.
-        </p>
+        <h1 class="hero-title">{{ hero_title }}</h1>
+        <p class="hero-subtitle">{{ hero_subtitle }}</p>
         <div class="hero-buttons">
-          <a href="/about/" class="btn btn-primary btn-lg me-3"
-            >Discover More</a
-          >
-          <a href="/contact/" class="btn btn-outline-light btn-lg"
-            >Contact Us</a
-          >
+          <a href="{{ hero_cta_url }}" class="btn btn-primary btn-lg me-3">{{ hero_cta_text }}</a>
+          <a href="/contact/" class="btn btn-outline-light btn-lg">Contact Us</a>
         </div>
       </div>
     </div>
@@ -31,30 +27,14 @@
 <section class="stats-bar">
   <div class="container">
     <div class="row g-0">
+      {% for stat in stats %}
       <div class="col-6 col-md-3">
         <div class="stat-item">
-          <div class="stat-number">4</div>
-          <div class="stat-label">Classes</div>
+          <div class="stat-number">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
         </div>
       </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Teachers</div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">500+</div>
-          <div class="stat-label">Students</div>
-        </div>
-      </div>
-      <div class="col-6 col-md-3">
-        <div class="stat-item">
-          <div class="stat-number">10+</div>
-          <div class="stat-label">Clubs</div>
-        </div>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -65,32 +45,56 @@
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
         <div class="about-img-wrap">
+          {% if about_photos %}
+          <div class="about-collage">
+            {% if about_photos|length == 1 %}
+              <div class="collage-solo">
+                <img src="{{ about_photos.0 }}" alt="School photo">
+              </div>
+            {% elif about_photos|length == 2 %}
+              <div class="collage-main">
+                <img src="{{ about_photos.0 }}" alt="School photo 1">
+              </div>
+              <div class="collage-side">
+                <div class="collage-side-item collage-side-full">
+                  <img src="{{ about_photos.1 }}" alt="School photo 2">
+                </div>
+              </div>
+            {% else %}
+              <div class="collage-main">
+                <img src="{{ about_photos.0 }}" alt="School photo 1">
+              </div>
+              <div class="collage-side">
+                <div class="collage-side-item">
+                  <img src="{{ about_photos.1 }}" alt="School photo 2">
+                </div>
+                <div class="collage-side-item">
+                  <img src="{{ about_photos.2 }}" alt="School photo 3">
+                </div>
+              </div>
+            {% endif %}
+            <div class="collage-badge">
+              <i class="bi bi-geo-alt-fill me-1"></i>Haa District, Bhutan
+            </div>
+          </div>
+          {% else %}
           <div class="about-img-placeholder">
             <i class="bi bi-building"></i>
           </div>
+          {% endif %}
         </div>
       </div>
       <div class="col-lg-6">
         <div class="title-line"></div>
         <h2 class="section-title">About Our School</h2>
-        <p class="section-subtitle">
-          A tradition of excellence in the heart of Bhutan
-        </p>
+        <p class="section-subtitle">A tradition of excellence in the heart of Bhutan</p>
         <p class="body-text">
-          Gongzin Ugyen Dorji Central School is committed to providing holistic
-          education that blends academic excellence with Bhutanese values,
-          culture and the principles of Gross National Happiness.
+          Gongzin Ugyen Dorji Central School is committed to providing holistic education that blends academic excellence with Bhutanese values, culture and the principles of Gross National Happiness.
         </p>
         <ul class="about-list mt-3">
           <li><i class="bi bi-check-circle-fill"></i> Classes 9 to 12</li>
-          <li>
-            <i class="bi bi-check-circle-fill"></i> Experienced and dedicated
-            faculty
-          </li>
-          <li>
-            <i class="bi bi-check-circle-fill"></i> Rich co-curricular
-            activities
-          </li>
+          <li><i class="bi bi-check-circle-fill"></i> Experienced and dedicated faculty</li>
+          <li><i class="bi bi-check-circle-fill"></i> Rich co-curricular activities</li>
           <li><i class="bi bi-check-circle-fill"></i> Strong alumni network</li>
         </ul>
         <a href="/about/" class="btn btn-primary mt-4">Read More</a>
@@ -99,22 +103,64 @@
   </div>
 </section>
 
+<!-- School at a Glance / Photo Showcase -->
+{% if school_photos %}
+<section class="section-pad school-glance-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="title-line mx-auto"></div>
+      <h2 class="section-title">School at a Glance</h2>
+      <p class="section-subtitle">A glimpse of life and beauty at Gongzim Ugyen Dorji Central School</p>
+    </div>
+  </div>
+
+  <!-- Auto-scrolling photo strip -->
+  <div class="photo-strip-outer">
+    <div class="photo-strip-inner" id="photoStrip">
+      {% for photo in school_photos %}
+      <div class="strip-photo">
+        <img src="{{ photo }}" alt="School photo {{ forloop.counter }}" loading="lazy">
+      </div>
+      {% endfor %}
+      <!-- Duplicate for seamless infinite scroll -->
+      {% for photo in school_photos %}
+      <div class="strip-photo">
+        <img src="{{ photo }}" alt="School photo {{ forloop.counter }}" loading="lazy">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Masonry-style featured grid -->
+  <div class="container mt-5">
+    <div class="photo-grid">
+      {% for photo in school_photos %}
+      <div class="photo-grid-item reveal-photo" style="--i:{{ forloop.counter }}">
+        <img src="{{ photo }}" alt="School photo {{ forloop.counter }}" loading="lazy">
+        <div class="photo-overlay">
+          <i class="bi bi-zoom-in"></i>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- Classes Section -->
 <section class="section-pad bg-alt">
   <div class="container">
     <div class="text-center mb-5">
       <div class="title-line mx-auto"></div>
       <h2 class="section-title">Our Classes</h2>
-      <p class="section-subtitle">
-        Each class has a dedicated page managed by the class teacher
-      </p>
+      <p class="section-subtitle">Each class has a dedicated page managed by the class teacher</p>
     </div>
     <div class="row g-4">
-      {% for class_num in "9,10,11,12"|cut:" " %}
+      {% for cls in classes %}
       <div class="col-6 col-lg-3">
-        <a href="/classes/class-{{ class_num }}/" class="class-card">
-          <div class="class-number">{{ class_num }}</div>
-          <div class="class-label">Class {{ class_num }}</div>
+        <a href="{{ cls.url }}" class="class-card">
+          <div class="class-number">{{ cls.num }}</div>
+          <div class="class-label">{{ cls.label }}</div>
           <div class="class-arrow"><i class="bi bi-arrow-right"></i></div>
         </a>
       </div>
@@ -134,52 +180,41 @@
       <a href="/news/" class="btn btn-outline-primary">View All</a>
     </div>
     <div class="row g-4">
-      <div class="col-md-4">
-        <div class="news-card card h-100">
+      {% if featured_news %}
+      <div class="col-md-6">
+        <div class="news-card featured-news-card card h-100">
+          {% if featured_news.image %}
+          <img src="{{ featured_news.image.url }}" class="card-img-top" alt="{{ featured_news.title }}">
+          {% else %}
           <div class="news-img-placeholder"></div>
+          {% endif %}
           <div class="card-body p-4">
-            <span class="news-badge">Announcement</span>
-            <h5 class="news-title mt-2">Welcome to the new school website</h5>
-            <p class="news-excerpt">
-              Stay updated with all school activities, events and notices
-              through our new dynamic website.
-            </p>
-            <a href="/news/" class="news-link"
-              >Read More <i class="bi bi-arrow-right"></i
-            ></a>
+            <span class="news-badge">{{ featured_news.get_category_display }}</span>
+            <h3 class="featured-title mt-3">{{ featured_news.title }}</h3>
+            <p class="news-excerpt mt-3">{{ featured_news.content|truncatewords:30 }}</p>
+            <a href="/news/{{ featured_news.slug }}/" class="btn btn-primary mt-4">Read More</a>
           </div>
         </div>
       </div>
-      <div class="col-md-4">
-        <div class="news-card card h-100">
-          <div class="news-img-placeholder"></div>
-          <div class="card-body p-4">
-            <span class="news-badge">Events</span>
-            <h5 class="news-title mt-2">Annual Sports Day 2024</h5>
-            <p class="news-excerpt">
-              Join us for an exciting sports day celebration with competitions
-              across all classes.
-            </p>
-            <a href="/news/" class="news-link"
-              >Read More <i class="bi bi-arrow-right"></i
-            ></a>
+      {% endif %}
+      <div class="col-md-6">
+        <div class="row g-4">
+          {% for post in latest_news %}
+          <div class="col-12">
+            <div class="news-card card h-100">
+              <div class="card-body p-4">
+                <span class="news-badge {{ post.category }}">{{ post.get_category_display }}</span>
+                <h5 class="news-title mt-2">{{ post.title }}</h5>
+                <p class="news-excerpt">{{ post.content|truncatewords:20 }}</p>
+                <a href="/news/{{ post.slug }}/" class="news-link">Read More <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="news-card card h-100">
-          <div class="news-img-placeholder"></div>
-          <div class="card-body p-4">
-            <span class="news-badge">Academic</span>
-            <h5 class="news-title mt-2">Exam Schedule Released</h5>
-            <p class="news-excerpt">
-              The final examination schedule for all classes has been released.
-              Check the calendar for details.
-            </p>
-            <a href="/news/" class="news-link"
-              >Read More <i class="bi bi-arrow-right"></i
-            ></a>
+          {% empty %}
+          <div class="col-12">
+            <div class="alert alert-secondary">No latest news is available at the moment.</div>
           </div>
+          {% endfor %}
         </div>
       </div>
     </div>
@@ -195,42 +230,18 @@
       <p class="section-subtitle">Explore the vibrant school life at Gongzin</p>
     </div>
     <div class="row g-4">
+      {% for club in active_clubs %}
       <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-mic-fill"></i>
-          <span>Drama</span>
+        <a href="/clubs/{{ club.slug }}/" class="club-pill {{ club.color }}">
+          <i class="bi {{ club.icon }}"></i>
+          <span>{{ club.name }}</span>
         </a>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-chat-square-quote-fill"></i>
-          <span>Debate</span>
-        </a>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted">No active clubs are available right now.</p>
       </div>
-      <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-tree-fill"></i>
-          <span>Eco Club</span>
-        </a>
-      </div>
-      <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-trophy-fill"></i>
-          <span>Sports</span>
-        </a>
-      </div>
-      <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-book-fill"></i>
-          <span>Dzongkha</span>
-        </a>
-      </div>
-      <div class="col-6 col-md-4 col-lg-2">
-        <a href="/clubs/" class="club-pill">
-          <i class="bi bi-camera-fill"></i>
-          <span>Science</span>
-        </a>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -243,48 +254,24 @@
         <div class="title-line"></div>
         <h2 class="section-title">Notice Board</h2>
         <div class="notice-board mt-4">
+          {% for post in latest_news %}
           <div class="notice-item">
             <div class="notice-dot"></div>
             <div>
-              <div class="notice-title">School reopens after winter break</div>
+              <div class="notice-title">{{ post.title }}</div>
               <div class="notice-date">
-                <i class="bi bi-calendar3 me-1"></i>Jan 15, 2025
+                <i class="bi bi-calendar3 me-1"></i>{{ post.created_at|date:"M d, Y" }}
               </div>
             </div>
           </div>
+          {% empty %}
           <div class="notice-item">
             <div class="notice-dot"></div>
             <div>
-              <div class="notice-title">
-                Class 12 board exam registration open
-              </div>
-              <div class="notice-date">
-                <i class="bi bi-calendar3 me-1"></i>Jan 10, 2025
-              </div>
+              <div class="notice-title">No notices are available right now.</div>
             </div>
           </div>
-          <div class="notice-item">
-            <div class="notice-dot"></div>
-            <div>
-              <div class="notice-title">
-                Annual prize giving ceremony scheduled
-              </div>
-              <div class="notice-date">
-                <i class="bi bi-calendar3 me-1"></i>Dec 20, 2024
-              </div>
-            </div>
-          </div>
-          <div class="notice-item">
-            <div class="notice-dot"></div>
-            <div>
-              <div class="notice-title">
-                New tender published for school canteen
-              </div>
-              <div class="notice-date">
-                <i class="bi bi-calendar3 me-1"></i>Dec 15, 2024
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
         <a href="/news/" class="btn btn-outline-primary mt-4">All Notices</a>
       </div>
@@ -322,4 +309,60 @@
   </div>
 </section>
 
+{% if school_photos %}
+<!-- Lightbox -->
+<div class="photo-lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="bi bi-chevron-left"></i></button>
+  <div class="lb-img-wrap">
+    <img src="" alt="School photo" id="lbImg">
+  </div>
+  <button class="lb-nav lb-next" id="lbNext"><i class="bi bi-chevron-right"></i></button>
+</div>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+{% if school_photos %}
+<script>
+(function () {
+  // Reveal grid items on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal-photo').forEach(el => observer.observe(el));
+
+  // Lightbox
+  const photos = [{% for photo in school_photos %}'{{ photo }}'{% if not forloop.last %},{% endif %}{% endfor %}];
+  let current = 0;
+  const lb    = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+
+  function openLb(idx) {
+    current = (idx + photos.length) % photos.length;
+    lbImg.src = photos[current];
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+
+  document.querySelectorAll('.photo-grid-item').forEach((el, idx) => {
+    el.addEventListener('click', () => openLb(idx));
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click',  () => openLb(current - 1));
+  document.getElementById('lbNext').addEventListener('click',  () => openLb(current + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape')     closeLb();
+    if (e.key === 'ArrowLeft')  openLb(current - 1);
+    if (e.key === 'ArrowRight') openLb(current + 1);
+  });
+})();
+</script>
+{% endif %}
 {% endblock %}

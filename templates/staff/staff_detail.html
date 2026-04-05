@@ -1,0 +1,92 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}{{ member.full_name }} — Gongzin Ugyen Dorji Central School{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1>{{ member.full_name }}</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/staff/">Staff</a></li>
+        <li class="breadcrumb-item active">{{ member.full_name }}</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Photo + Basic Info -->
+      <div class="col-md-4 text-center">
+        <div class="staff-photo-lg mx-auto mb-4">
+          {% if member.photo %}
+          <img src="{{ member.photo.url }}" alt="{{ member.full_name }}" class="img-fluid rounded-circle" style="width:200px; height:200px; object-fit:cover;">
+          {% else %}
+          <div class="staff-photo-placeholder d-flex align-items-center justify-content-center rounded-circle bg-light mx-auto" style="width:200px; height:200px;">
+            <i class="bi bi-person-fill" style="font-size:5rem; color:#ccc;"></i>
+          </div>
+          {% endif %}
+        </div>
+        <h4 class="mb-1">{{ member.full_name }}</h4>
+        <span class="staff-role {{ member.role }} d-inline-block mb-3">{{ member.get_role_display }}</span>
+
+        <div class="staff-meta-list text-start mt-3">
+          {% if member.department %}
+          <div class="staff-meta-item d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-building text-muted"></i>
+            <span>{{ member.department.name }}</span>
+          </div>
+          {% endif %}
+          {% if member.subjects %}
+          <div class="staff-meta-item d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-book text-muted"></i>
+            <span>{{ member.subjects }}</span>
+          </div>
+          {% endif %}
+          {% if member.email %}
+          <div class="staff-meta-item d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-envelope text-muted"></i>
+            <a href="mailto:{{ member.email }}" class="text-decoration-none">{{ member.email }}</a>
+          </div>
+          {% endif %}
+          {% if member.phone %}
+          <div class="staff-meta-item d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-telephone text-muted"></i>
+            <span>{{ member.phone }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        <a href="/staff/" class="btn btn-outline-secondary mt-4">
+          <i class="bi bi-arrow-left me-1"></i>Back to Staff
+        </a>
+      </div>
+
+      <!-- Bio -->
+      <div class="col-md-8">
+        <div class="title-line"></div>
+        <h3 class="section-title">About {{ member.full_name }}</h3>
+        {% if member.bio %}
+        <div class="body-text mt-3">
+          {{ member.bio|linebreaks }}
+        </div>
+        {% else %}
+        <p class="text-muted mt-3">No biography available for this staff member.</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

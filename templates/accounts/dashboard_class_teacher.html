@@ -1,0 +1,93 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}{{ dashboard_title }} — Gongzin{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+<style>
+  .dash-card { background: #fff; border-radius: 12px; border: 1px solid #e8ecf0; padding: 28px; height: 100%; }
+  .dash-stat-num { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+  .dash-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .class-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f0f0f0; }
+  .class-row:last-child { border-bottom: none; }
+  .class-row-info { display: flex; align-items: center; gap: 14px; }
+  .class-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--primary-light, #eef2ff); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem; }
+  .class-name { font-weight: 700; font-size: 15px; color: var(--text-dark); }
+  .class-meta { font-size: 12px; color: var(--text-muted); }
+  .logout-link { color: var(--text-muted); font-size: 14px; }
+  .welcome-bar { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); border-radius: 16px; color: white; padding: 32px 36px; margin-bottom: 32px; }
+  .welcome-bar h2 { color: white; font-weight: 800; margin-bottom: 4px; }
+  .welcome-bar p { color: rgba(255,255,255,0.8); margin: 0; }
+</style>
+{% endblock %}
+{% block content %}
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Welcome bar -->
+    <div class="welcome-bar d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h2>Welcome, {{ user.get_full_name|default:user.username }}!</h2>
+        <p><i class="bi bi-person-badge me-1"></i>Class Teacher &nbsp;|&nbsp; {{ assigned_classes }} class{{ assigned_classes|pluralize }} assigned</p>
+      </div>
+      <a href="/accounts/logout/" class="btn btn-outline-light btn-sm">
+        <i class="bi bi-box-arrow-right me-1"></i>Sign Out
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="dash-card text-center">
+          <div class="dash-stat-num">{{ assigned_classes }}</div>
+          <div class="dash-stat-label">Assigned Class{{ assigned_classes|pluralize }}</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="dash-card text-center">
+          <div class="dash-stat-num">{{ class_pages }}</div>
+          <div class="dash-stat-label">Total Class Pages</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="dash-card text-center">
+          <div class="dash-stat-num">{{ recent_announcements.count }}</div>
+          <div class="dash-stat-label">Announcements</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assigned classes with manage links -->
+    <div class="dash-card">
+      <h4 class="mb-1"><i class="bi bi-grid-fill me-2 text-primary"></i>Your Classes</h4>
+      <p class="text-muted small mb-4">Click "Manage" to post notices, toppers and activities for your class.</p>
+      {% if teacher_classes %}
+        {% for cp in teacher_classes %}
+        <div class="class-row">
+          <div class="class-row-info">
+            <div class="class-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div>
+              <div class="class-name">{{ cp }}</div>
+              <div class="class-meta">
+                <i class="bi bi-bell me-1"></i>{{ cp.notices.count }} notice{{ cp.notices.count|pluralize }}
+                &nbsp;·&nbsp;
+                <i class="bi bi-trophy me-1"></i>{{ cp.toppers.count }} topper{{ cp.toppers.count|pluralize }}
+                &nbsp;·&nbsp;
+                <i class="bi bi-camera me-1"></i>{{ cp.activities.count }} activit{{ cp.activities.count|pluralize:"y,ies" }}
+              </div>
+            </div>
+          </div>
+          <a href="{% url 'classes:manage_class' cp.pk %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-pencil-square me-1"></i>Manage
+          </a>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">You have not been assigned to any class pages yet. Contact the admin.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

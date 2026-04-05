@@ -29,9 +29,9 @@
                 <h2 class="section-title">Active and Recent Tenders</h2>
                 <p class="section-subtitle mb-4">Official tenders published by Gongzin Ugyen Dorji Central School</p>
                 <div class="filter-tabs mb-4">
-                    <button class="filter-btn active">All</button>
-                    <button class="filter-btn">Open</button>
-                    <button class="filter-btn">Closed</button>
+                    <a href="?status=all" class="filter-btn {% if status_filter == 'all' %}active{% endif %}">All</a>
+                    <a href="?status=open" class="filter-btn {% if status_filter == 'open' %}active{% endif %}">Open</a>
+                    <a href="?status=closed" class="filter-btn {% if status_filter == 'closed' %}active{% endif %}">Closed</a>
                 </div>
                 <div class="tender-list">
                     {% for tender in tenders %}
@@ -49,16 +49,20 @@
                                 </span>
                             </div>
                             <div class="tender-meta">
-                                <span><i class="bi bi-hash me-1"></i>{{ tender.ref }}</span>
+                                <span><i class="bi bi-hash me-1"></i>{{ tender.ref_number }}</span>
                                 <span><i class="bi bi-tag-fill me-1"></i>{{ tender.category }}</span>
                                 <span><i class="bi bi-calendar3 me-1"></i>Published: {{ tender.published }}</span>
                                 <span><i class="bi bi-alarm me-1"></i>Deadline: {{ tender.deadline }}</span>
                             </div>
                         </div>
                         <div class="tender-actions">
-                            <a href="#" class="btn btn-sm btn-outline-primary">
+                            {% if tender.document %}
+                            <a href="{{ tender.document.url }}" class="btn btn-sm btn-outline-primary" download>
                                 <i class="bi bi-download me-1"></i>Download
                             </a>
+                            {% else %}
+                            <span class="btn btn-sm btn-outline-secondary disabled">No file</span>
+                            {% endif %}
                         </div>
                     </div>
                     {% endfor %}
@@ -70,16 +74,18 @@
                 <p class="section-subtitle mb-4">Forms, reports and documents</p>
                 <div class="downloads-list">
                     {% for doc in downloads %}
-                    <a href="#" class="download-item">
+                    <a href="{{ doc.file.url }}" class="download-item" download>
                         <div class="download-icon {{ doc.color }}">
                             <i class="bi {{ doc.icon }}"></i>
                         </div>
                         <div class="download-info">
                             <div class="download-title">{{ doc.title }}</div>
-                            <div class="download-meta">{{ doc.type }} - {{ doc.size }}</div>
+                            <div class="download-meta">{{ doc.type_label }}{% if doc.size %} - {{ doc.size }}{% endif %}</div>
                         </div>
                         <i class="bi bi-download download-btn"></i>
                     </a>
+                    {% empty %}
+                    <p class="text-muted small">No downloads available yet.</p>
                     {% endfor %}
                 </div>
                 <div class="tender-notice mt-4">

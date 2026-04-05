@@ -19,23 +19,24 @@ Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
   <div class="container">
     <!-- Filter Tabs -->
     <div class="filter-tabs mb-5">
-      <button class="filter-btn active">All</button>
-      <button class="filter-btn">Sports</button>
-      <button class="filter-btn">Cultural</button>
-      <button class="filter-btn">Academic</button>
-      <button class="filter-btn">National</button>
-      <button class="filter-btn">Clubs</button>
+      <a href="?category=all" class="filter-btn {% if not category_filter or category_filter == 'all' %}active{% endif %}">All</a>
+      <a href="?category=sports" class="filter-btn {% if category_filter == 'sports' %}active{% endif %}">Sports</a>
+      <a href="?category=cultural" class="filter-btn {% if category_filter == 'cultural' %}active{% endif %}">Cultural</a>
+      <a href="?category=academic" class="filter-btn {% if category_filter == 'academic' %}active{% endif %}">Academic</a>
+      <a href="?category=national" class="filter-btn {% if category_filter == 'national' %}active{% endif %}">National</a>
+      <a href="?category=clubs" class="filter-btn {% if category_filter == 'clubs' %}active{% endif %}">Clubs</a>
     </div>
 
     <!-- Albums Grid -->
     <div class="row g-4">
       {% for album in albums %}
       <div class="col-md-4 col-lg-3">
+        <a href="/gallery/{{ album.pk }}/" class="text-decoration-none">
         <div class="album-card">
           <div class="album-cover {{ album.cover_color }}">
             <div class="album-overlay">
               <i class="bi bi-images"></i>
-              <span>{{ album.photos }} Photos</span>
+              <span>{{ album.photos.count }} Photos</span>
             </div>
             <div class="album-category">{{ album.category|title }}</div>
           </div>
@@ -44,11 +45,17 @@ Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
             <div class="album-meta">
               <span><i class="bi bi-calendar3 me-1"></i>{{ album.date }}</span>
               <span
-                ><i class="bi bi-image me-1"></i>{{ album.photos }} photos</span
+                ><i class="bi bi-image me-1"></i>{{ album.photos.count }} photos</span
               >
             </div>
           </div>
         </div>
+        </a>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="bi bi-images fs-1 text-muted"></i>
+        <h5 class="mt-3 text-muted">No albums yet</h5>
       </div>
       {% endfor %}
     </div>

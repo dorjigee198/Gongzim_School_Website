@@ -1,8 +1,10 @@
-{% extends 'base/base.html' %} {% load static %} {% block title %}Class {{
-class_num }} — Gongzin Ugyen Dorji Central School{% endblock %} {% block
-extra_css %}
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}Class {{ class_num }} — Gongzin Ugyen Dorji Central School{% endblock %}
+{% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/classes.css' %}" />
-{% endblock %} {% block content %}
+{% endblock %}
+{% block content %}
 
 <section class="page-header">
   <div class="container">
@@ -35,13 +37,18 @@ extra_css %}
           class="section-tab-btn {% if forloop.first %}active{% endif %}"
           data-target="section-{{ forloop.counter }}"
         >
-          {% if type == 'streams' %} {% if section.name == 'Science' %}<i
-            class="bi bi-flask me-2"
-          ></i>
-          {% elif section.name == 'Arts' %}<i class="bi bi-palette me-2"></i> {%
-          else %}<i class="bi bi-graph-up me-2"></i>{% endif %} {% else %}
-          <i class="bi bi-people-fill me-2"></i>
-          {% endif %} {{ section.label }}
+          {% if type == 'streams' %}
+            {% if section.name == 'Science' %}
+              <i class="bi bi-flask me-2"></i>
+            {% elif section.name == 'Arts' %}
+              <i class="bi bi-palette me-2"></i>
+            {% else %}
+              <i class="bi bi-graph-up me-2"></i>
+            {% endif %}
+          {% else %}
+            <i class="bi bi-people-fill me-2"></i>
+          {% endif %}
+          {{ section.label }}
         </button>
       </li>
       {% endfor %}
@@ -77,28 +84,22 @@ extra_css %}
               <i class="bi bi-trophy-fill me-2"></i>Weekly Test Toppers
             </div>
             <div class="detail-card-body">
-              <div class="topper-item gold">
-                <div class="topper-rank">1</div>
-                <div class="topper-info">
-                  <div class="topper-name">Student Name</div>
-                  <div class="topper-subject">Mathematics — 98/100</div>
+              {% if section.toppers %}
+                {% for topper in section.toppers %}
+                <div class="topper-item {% if topper.rank == 1 %}gold{% elif topper.rank == 2 %}silver{% else %}bronze{% endif %}">
+                  <div class="topper-rank">{{ topper.rank }}</div>
+                  <div class="topper-info">
+                    <div class="topper-name">{{ topper.student_name }}</div>
+                    <div class="topper-subject">{{ topper.subject }} — {{ topper.score }}</div>
+                  </div>
+                  {% if topper.rank == 1 %}
+                  <i class="bi bi-trophy-fill topper-icon"></i>
+                  {% endif %}
                 </div>
-                <i class="bi bi-trophy-fill topper-icon"></i>
-              </div>
-              <div class="topper-item silver">
-                <div class="topper-rank">2</div>
-                <div class="topper-info">
-                  <div class="topper-name">Student Name</div>
-                  <div class="topper-subject">Science — 95/100</div>
-                </div>
-              </div>
-              <div class="topper-item bronze">
-                <div class="topper-rank">3</div>
-                <div class="topper-info">
-                  <div class="topper-name">Student Name</div>
-                  <div class="topper-subject">English — 93/100</div>
-                </div>
-              </div>
+                {% endfor %}
+              {% else %}
+              <p class="text-muted">No toppers data available yet.</p>
+              {% endif %}
               <p class="topper-note mt-3">
                 <i class="bi bi-info-circle me-1"></i>
                 Updated weekly by class teacher
@@ -114,27 +115,22 @@ extra_css %}
               <i class="bi bi-megaphone-fill me-2"></i>Class Notices
             </div>
             <div class="detail-card-body">
-              <div class="notice-item">
-                <div class="notice-dot"></div>
-                <div>
-                  <div class="notice-title">Assignment submission deadline</div>
-                  <div class="notice-date">Jan 20, 2025</div>
+              {% if section.notices %}
+                {% for notice in section.notices %}
+                <div class="notice-item">
+                  <div class="notice-dot"></div>
+                  <div>
+                    <div class="notice-title">{{ notice.title }}</div>
+                    <div class="notice-date">{{ notice.created_at|date:"M d, Y" }}</div>
+                    {% if notice.content %}
+                    <div class="notice-content mt-1">{{ notice.content|truncatechars:100 }}</div>
+                    {% endif %}
+                  </div>
                 </div>
-              </div>
-              <div class="notice-item">
-                <div class="notice-dot"></div>
-                <div>
-                  <div class="notice-title">Weekly test on Friday</div>
-                  <div class="notice-date">Jan 18, 2025</div>
-                </div>
-              </div>
-              <div class="notice-item">
-                <div class="notice-dot"></div>
-                <div>
-                  <div class="notice-title">Parent-teacher meeting</div>
-                  <div class="notice-date">Jan 25, 2025</div>
-                </div>
-              </div>
+                {% endfor %}
+              {% else %}
+              <p class="text-muted">No notices posted yet.</p>
+              {% endif %}
               <p class="topper-note mt-3">
                 <i class="bi bi-info-circle me-1"></i>
                 Posted by class teacher
@@ -151,42 +147,30 @@ extra_css %}
             </div>
             <div class="detail-card-body">
               <div class="row g-3">
-                <div class="col-md-4">
-                  <div class="activity-card">
-                    <div class="activity-img"></div>
-                    <div class="activity-body">
-                      <h6>Science Exhibition</h6>
-                      <p>Students showcased amazing science projects.</p>
-                      <span class="activity-date">
-                        <i class="bi bi-calendar3 me-1"></i>Jan 15, 2025
-                      </span>
+                {% if section.activities %}
+                  {% for activity in section.activities %}
+                  <div class="col-md-4">
+                    <div class="activity-card">
+                      {% if activity.image %}
+                      <div class="activity-img" style="background-image: url('{{ activity.image.url }}')"></div>
+                      {% else %}
+                      <div class="activity-img"></div>
+                      {% endif %}
+                      <div class="activity-body">
+                        <h6>{{ activity.title }}</h6>
+                        <p>{{ activity.content|truncatechars:100 }}</p>
+                        <span class="activity-date">
+                          <i class="bi bi-calendar3 me-1"></i>{{ activity.created_at|date:"M d, Y" }}
+                        </span>
+                      </div>
                     </div>
                   </div>
+                  {% endfor %}
+                {% else %}
+                <div class="col-12">
+                  <p class="text-muted text-center">No activities posted yet.</p>
                 </div>
-                <div class="col-md-4">
-                  <div class="activity-card">
-                    <div class="activity-img"></div>
-                    <div class="activity-body">
-                      <h6>Field Trip</h6>
-                      <p>Educational visit to the local museum.</p>
-                      <span class="activity-date">
-                        <i class="bi bi-calendar3 me-1"></i>Jan 10, 2025
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="activity-card">
-                    <div class="activity-img"></div>
-                    <div class="activity-body">
-                      <h6>Debate Competition</h6>
-                      <p>Inter-class debate on current affairs.</p>
-                      <span class="activity-date">
-                        <i class="bi bi-calendar3 me-1"></i>Jan 5, 2025
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                {% endif %}
               </div>
               <p class="topper-note mt-3">
                 <i class="bi bi-info-circle me-1"></i>
@@ -201,16 +185,13 @@ extra_css %}
   </div>
 </section>
 
-{% endblock %} {% block extra_js %}
+{% endblock %}
+{% block extra_js %}
 <script>
   document.querySelectorAll(".section-tab-btn").forEach((btn) => {
     btn.addEventListener("click", function () {
-      document
-        .querySelectorAll(".section-tab-btn")
-        .forEach((b) => b.classList.remove("active"));
-      document
-        .querySelectorAll(".section-panel")
-        .forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".section-tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".section-panel").forEach((p) => p.classList.remove("active"));
       this.classList.add("active");
       document.getElementById(this.dataset.target).classList.add("active");
     });

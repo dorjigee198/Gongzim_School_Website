@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from .models import StaffProfile, Department
 
 def staff_list(request):
@@ -12,3 +12,7 @@ def staff_list(request):
         'departments': departments,
         'staff': staff,
     })
+
+def staff_detail(request, pk):
+    member = get_object_or_404(StaffProfile, pk=pk, is_active=True)
+    return render(request, 'staff/staff_detail.html', {'member': member})

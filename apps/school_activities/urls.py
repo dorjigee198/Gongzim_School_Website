@@ -5,4 +5,5 @@ app_name = 'school_activities'
 
 urlpatterns = [
     path('', views.activity_list, name='activity_list'),
+    path('<int:pk>/', views.activity_detail, name='activity_detail'),
 ]

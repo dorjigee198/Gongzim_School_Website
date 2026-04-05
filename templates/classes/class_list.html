@@ -26,25 +26,25 @@ Gongzin Ugyen Dorji Central School{% endblock %} {% block extra_css %}
     </div>
 
     <div class="row g-4">
-      {% for class in classes %}
+      {% for cls in classes %}
       <div class="col-md-6">
-        <a href="{{ class.url }}" class="class-card">
+        <a href="{{ cls.url }}" class="class-card">
           <div class="class-card-left">
-            <div class="class-big-num">{{ class.num }}</div>
-            <div class="class-type-badge">{{ class.type|title }}</div>
+            <div class="class-big-num">{{ cls.num }}</div>
+            <div class="class-type-badge">{{ cls.type|title }}</div>
           </div>
           <div class="class-card-right">
-            <h3>Class {{ class.num }}</h3>
-            <p>{{ class.desc }}</p>
+            <h3>Class {{ cls.num }}</h3>
+            <p>{{ cls.desc }}</p>
             <div class="section-pills">
-              {% for section in class.sections %}
+              {% for section in cls.sections %}
               <span class="section-pill {{ section.pill }}">
                 <i class="bi {{ section.icon }} me-1"></i>{{ section.label }}
               </span>
               {% endfor %}
             </div>
             <div class="class-tags mt-3">
-              {% for subject in class.subjects %}
+              {% for subject in cls.subjects %}
               <span class="tag">{{ subject }}</span>
               {% endfor %}
             </div>

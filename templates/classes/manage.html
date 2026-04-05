@@ -1,0 +1,212 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block title %}Manage {{ class_page }} — Gongzin{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/staff.css' %}">
+<style>
+  .manage-section { background: #fff; border-radius: 12px; border: 1px solid #e8ecf0; padding: 28px; margin-bottom: 32px; }
+  .manage-section-title { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .manage-section-title i { color: var(--primary); font-size: 1.2rem; }
+  .add-form { background: #f8f9ff; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+  .add-form label { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .existing-list .item-row { display: flex; align-items: flex-start; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #f0f0f0; gap: 16px; }
+  .existing-list .item-row:last-child { border-bottom: none; }
+  .item-info { flex: 1; }
+  .item-title { font-weight: 600; font-size: 14px; color: var(--text-dark); }
+  .item-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .btn-delete { background: none; border: 1px solid #fca5a5; color: #dc2626; border-radius: 6px; padding: 4px 12px; font-size: 12px; cursor: pointer; }
+  .btn-delete:hover { background: #fef2f2; }
+  .empty-hint { color: var(--text-muted); font-size: 13px; font-style: italic; }
+  .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 700; font-size: 12px; margin-right: 8px; }
+  .rank-badge.gold { background: #fef3c7; color: #92400e; }
+  .rank-badge.silver { background: #f1f5f9; color: #475569; }
+  .rank-badge.bronze { background: #fef3c7; color: #a16207; }
+  .back-btn { margin-bottom: 24px; }
+</style>
+{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container">
+    <h1><i class="bi bi-pencil-square me-2"></i>Manage {{ class_page }}</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0 mt-2">
+        <li class="breadcrumb-item"><a href="/">Home</a></li>
+        <li class="breadcrumb-item"><a href="/accounts/dashboard/">Dashboard</a></li>
+        <li class="breadcrumb-item active">Manage {{ class_page }}</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+
+    {% if messages %}
+    {% for msg in messages %}
+    <div class="alert alert-{% if msg.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show" role="alert">
+      <i class="bi bi-{% if msg.tags == 'error' %}exclamation-circle-fill{% else %}check-circle-fill{% endif %} me-2"></i>{{ msg }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- ── Notices ── -->
+    <div class="manage-section">
+      <div class="manage-section-title">
+        <i class="bi bi-megaphone-fill"></i> Class Notices
+      </div>
+
+      <div class="add-form">
+        <h6 class="mb-3">Post a New Notice</h6>
+        <form method="post" action="{% url 'classes:notice_add' class_page.pk %}">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label>Title <span class="text-danger">*</span></label>
+            <input type="text" name="title" class="form-control" placeholder="e.g. Parent-Teacher Meeting on Friday" required>
+          </div>
+          <div class="mb-3">
+            <label>Details (optional)</label>
+            <textarea name="content" class="form-control" rows="2" placeholder="Additional details..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>Post Notice
+          </button>
+        </form>
+      </div>
+
+      <div class="existing-list">
+        {% for notice in notices %}
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-title">{{ notice.title }}</div>
+            <div class="item-meta"><i class="bi bi-calendar3 me-1"></i>{{ notice.created_at|date:"M d, Y" }}{% if notice.content %} — {{ notice.content|truncatechars:80 }}{% endif %}</div>
+          </div>
+          <form method="post" action="{% url 'classes:notice_delete' class_page.pk notice.pk %}" onsubmit="return confirm('Delete this notice?')">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete"><i class="bi bi-trash me-1"></i>Delete</button>
+          </form>
+        </div>
+        {% empty %}
+        <p class="empty-hint">No notices posted yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── Weekly Toppers ── -->
+    <div class="manage-section">
+      <div class="manage-section-title">
+        <i class="bi bi-trophy-fill"></i> Weekly Test Toppers
+      </div>
+
+      <div class="add-form">
+        <h6 class="mb-3">Add a Topper</h6>
+        <form method="post" action="{% url 'classes:topper_add' class_page.pk %}">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label>Student Name <span class="text-danger">*</span></label>
+              <input type="text" name="student_name" class="form-control" placeholder="Full name" required>
+            </div>
+            <div class="col-md-3">
+              <label>Subject <span class="text-danger">*</span></label>
+              <input type="text" name="subject" class="form-control" placeholder="e.g. Mathematics" required>
+            </div>
+            <div class="col-md-2">
+              <label>Score <span class="text-danger">*</span></label>
+              <input type="text" name="score" class="form-control" placeholder="e.g. 98/100" required>
+            </div>
+            <div class="col-md-1">
+              <label>Rank <span class="text-danger">*</span></label>
+              <select name="rank" class="form-select">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label>Week of <span class="text-danger">*</span></label>
+              <input type="date" name="week" class="form-control" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm mt-3">
+            <i class="bi bi-plus-circle me-1"></i>Add Topper
+          </button>
+        </form>
+      </div>
+
+      <div class="existing-list">
+        {% for topper in toppers %}
+        <div class="item-row">
+          <div class="item-info" style="display:flex; align-items:center;">
+            <span class="rank-badge {% if topper.rank == 1 %}gold{% elif topper.rank == 2 %}silver{% else %}bronze{% endif %}">{{ topper.rank }}</span>
+            <div>
+              <div class="item-title">{{ topper.student_name }}</div>
+              <div class="item-meta">{{ topper.subject }} — {{ topper.score }} &nbsp;|&nbsp; Week of {{ topper.week|date:"M d, Y" }}</div>
+            </div>
+          </div>
+          <form method="post" action="{% url 'classes:topper_delete' class_page.pk topper.pk %}" onsubmit="return confirm('Remove this topper?')">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete"><i class="bi bi-trash me-1"></i>Delete</button>
+          </form>
+        </div>
+        {% empty %}
+        <p class="empty-hint">No toppers added yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ── Activities ── -->
+    <div class="manage-section">
+      <div class="manage-section-title">
+        <i class="bi bi-camera-fill"></i> Class Activities
+      </div>
+
+      <div class="add-form">
+        <h6 class="mb-3">Post an Activity</h6>
+        <form method="post" action="{% url 'classes:activity_add' class_page.pk %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label>Title <span class="text-danger">*</span></label>
+            <input type="text" name="title" class="form-control" placeholder="e.g. Science Fair 2025" required>
+          </div>
+          <div class="mb-3">
+            <label>Description <span class="text-danger">*</span></label>
+            <textarea name="content" class="form-control" rows="3" placeholder="Describe the activity..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Photo (optional)</label>
+            <input type="file" name="image" class="form-control" accept="image/*">
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle me-1"></i>Post Activity
+          </button>
+        </form>
+      </div>
+
+      <div class="existing-list">
+        {% for activity in activities %}
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-title">{{ activity.title }}</div>
+            <div class="item-meta"><i class="bi bi-calendar3 me-1"></i>{{ activity.created_at|date:"M d, Y" }} — {{ activity.content|truncatechars:80 }}</div>
+          </div>
+          <form method="post" action="{% url 'classes:activity_delete' class_page.pk activity.pk %}" onsubmit="return confirm('Delete this activity?')">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete"><i class="bi bi-trash me-1"></i>Delete</button>
+          </form>
+        </div>
+        {% empty %}
+        <p class="empty-hint">No activities posted yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <a href="/accounts/dashboard/" class="btn btn-outline-secondary">
+      <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+    </a>
+
+  </div>
+</section>
+
+{% endblock %}

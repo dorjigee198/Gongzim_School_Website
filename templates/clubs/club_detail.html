@@ -26,7 +26,7 @@
             <i class="bi {{ club.icon }}"></i>
           </div>
           <h3>{{ club.name }}</h3>
-          <p>{{ club.desc }}</p>
+          <p>{{ club.description }}</p>
           <div class="club-info-meta">
             <div class="meta-item">
               <i class="bi bi-people-fill"></i>
@@ -55,70 +55,33 @@
         </p>
 
         <div class="row g-4">
+          {% for activity in activities %}
           <div class="col-md-6">
             <div class="activity-card">
+              {% if activity.image %}
+              <div class="activity-img" style="background-image: url('{{ activity.image.url }}'); background-size: cover; background-position: center;"></div>
+              {% else %}
               <div class="activity-img"></div>
+              {% endif %}
               <div class="activity-body">
                 <span class="activity-badge">Recent</span>
-                <h5>Inter-school Competition</h5>
-                <p>
-                  Our club participated and won second place in the inter-school
-                  competition.
-                </p>
+                <h5>{{ activity.title }}</h5>
+                <p>{{ activity.content|truncatewords:20 }}</p>
                 <div class="activity-date">
-                  <i class="bi bi-calendar3 me-1"></i>January 15, 2025
+                  <i class="bi bi-calendar3 me-1"></i>{{ activity.created_at|date:"F j, Y" }}
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="activity-card">
-              <div class="activity-img"></div>
-              <div class="activity-body">
-                <span class="activity-badge">Event</span>
-                <h5>Annual Club Showcase</h5>
-                <p>
-                  Members showcased their talents and achievements at the annual
-                  showcase.
-                </p>
-                <div class="activity-date">
-                  <i class="bi bi-calendar3 me-1"></i>December 20, 2024
-                </div>
-              </div>
+          {% empty %}
+          <div class="col-12">
+            <div class="empty-state text-center py-5">
+              <i class="bi bi-calendar-x fs-1 text-muted"></i>
+              <h5 class="mt-3 text-muted">No activities posted yet</h5>
+              <p class="text-muted">Activities will appear here once the club teacher posts them.</p>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="activity-card">
-              <div class="activity-img"></div>
-              <div class="activity-body">
-                <span class="activity-badge">Workshop</span>
-                <h5>Training Workshop</h5>
-                <p>
-                  A special workshop conducted by an expert to enhance club
-                  members' skills.
-                </p>
-                <div class="activity-date">
-                  <i class="bi bi-calendar3 me-1"></i>December 10, 2024
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="activity-card">
-              <div class="activity-img"></div>
-              <div class="activity-body">
-                <span class="activity-badge">Meeting</span>
-                <h5>Monthly Club Meeting</h5>
-                <p>
-                  Regular monthly meeting to plan upcoming activities and
-                  events.
-                </p>
-                <div class="activity-date">
-                  <i class="bi bi-calendar3 me-1"></i>November 30, 2024
-                </div>
-              </div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
 
         <p class="posted-note mt-4">

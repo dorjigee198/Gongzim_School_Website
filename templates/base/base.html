@@ -96,6 +96,15 @@
         font-size: 22px;
         font-weight: 700;
         flex-shrink: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .brand-logo .logo-letter { position: relative; z-index: 1; }
+      .brand-logo img {
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; border-radius: 50%;
+        z-index: 2;
       }
       .brand-text .school-name {
         font-family: "Playfair Display", serif;
@@ -360,7 +369,11 @@
     <nav class="navbar main-navbar navbar-expand-lg sticky-top">
       <div class="container">
         <a class="navbar-brand" href="/">
-          <div class="brand-logo">G</div>
+          {% load static %}
+          <div class="brand-logo">
+            <span class="logo-letter">G</span>
+            {% if school_logo_url %}<img src="{{ school_logo_url }}" alt="School Logo" onerror="this.remove()">{% endif %}
+          </div>
           <div class="brand-text">
             <div class="school-name">Gongzin Ugyen Dorji</div>
             <div class="school-sub">Central School · Bhutan</div>
@@ -485,7 +498,10 @@
         <div class="row g-4">
           <div class="col-lg-4 col-md-6">
             <div class="d-flex align-items-center gap-3 mb-3">
-              <div class="brand-logo">G</div>
+              <div class="brand-logo">
+                <span class="logo-letter">G</span>
+                <img src="{% static 'images/logo/logo.png' %}" alt="School Logo" onerror="this.remove()">
+              </div>
               <div>
                 <h5
                   class="mb-0"
